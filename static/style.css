@@ -403,10 +403,31 @@ h1, h2 {
    ========================================================================= */
 
 @media (max-width: 450px) {
+
+
+    /* Sorgt dafür, dass alle Input-Felder innerhalb der Karten die volle Breite nutzen */
+    td input[type="text"] {
+        width: 100% !important;       /* Nutzt immer die komplette Breite der Zelle */
+        max-width: 100% !important;   /* Verhindert, dass es über den Rand geht */
+        box-sizing: border-box !important; /* Wichtig für korrekte Abstände */
+        padding: 8px;                 /* Etwas Luft für den Text */
+        font-size: 16px;              /* Gute Lesbarkeit auf dem Handy */
+    }
+
+
+    /* Überschrift für Mobile zentrieren */
+    h1 {
+        text-align: center !important;
+        margin-bottom: 20px !important;
+    }
+
+
+
     /* Tabellenkopf auf dem Handy komplett ausblenden */
     thead { 
         display: none !important; 
     }
+
 
     /* Tabellenzeilen als Karten darstellen, damit sie untereinander stehen */
     tr {
