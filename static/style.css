@@ -1,0 +1,396 @@
+/* =========================================================================
+   1. GLOBAL TRANSITIONS & RESETS
+   ========================================================================= */
+
+/* Wendet einen weichen Übergang auf alle Buttons, Links und interaktiven Icons an */
+button, 
+a, 
+.icon-btn, 
+.add-btn, 
+.search-btn,
+.btn-secondary,
+.btn-danger,
+input[type="text"] {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease, opacity 0.25s ease;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /*Schriftart*/
+    background-color: #f4f7f6;                  /* Angenehmer, leicht grauer Seitenhintergrund */
+    color: #000000;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 40px;                                /* Mehr Innenabstand für ein luftiges Layout */
+    background-color: #ffffff;                  /* Weißer Container für den Inhalt */ 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Weichere Schatten für modernen Look */
+    border-radius: 12px;                          /* Etwas runder für ein sauberes Design */
+}
+
+h1, h2 {
+    color: #000000;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* =========================================================================
+   2. SUCHBEREICH & DYNAMISCHE BUTTONS
+   ========================================================================= */
+
+/* Suchbereich (Search Container) */
+.search-container {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px; /* Großzügiger Abstand zur Tabelle */
+    margin-left: -4px;   /* Verschiebt den gesamten Block leicht nach links, um ihn an Nr. auszurichten */
+}
+
+#searchInput {
+    background-color: #dfd9d9; /* Hellgrauer Hintergrund */
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 16px;
+    width: 320px;
+    outline: none;
+    color: #333333;
+}
+
+#searchInput:focus {
+    border: 1px solid #333333;
+}
+
+.search-btn {
+    background-color: #0f62fe; /* Das kräftige Blau */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background-color: #0353e9;
+}
+
+/* Elternelement für das Icon (entfernt Standard-Hintergründe) */
+.icon-btn {
+    background: none !important;
+    border: none !important;
+    cursor: pointer;
+    padding: 0;          
+    display: inline-flex; 
+    align-items: center;
+    justify-content: center;
+}
+
+/* Das eigentliche SVG-Bild (Größe und Standard-Grauton via Opacity) */
+.icon-btn img {
+    display: block;
+    width: 20px;         
+    height: 20px;         
+    opacity: 0.6;        /* Macht das Icon standardmäßig elegant grau */
+}
+
+/* Hover-Effekt: Das Bild wird komplett dunkel/sichtbar und zoomt leicht */
+.icon-btn:hover img {
+    opacity: 1;          /* Wird beim Hovern dunkel */
+    transform: scale(1.18); 
+}
+
+/* Button für das Hinzufügen von Büchern (add.svg via Maske) */
+.add-btn {
+    background-color: #dfd9d9;     /* Standard-Hintergrundfarbe der Schaltfläche */
+    border: none;
+    border-radius: 12px;             /* Passend zum Suchfeld */
+    width: 49px;                     /* Identisch mit der Gesamthöhe des Suchfelds */
+    height: 49px;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+}
+
+/* Das Plus-Icon wird als CSS-Maske über ein Pseudo-Element eingefügt */
+.add-btn::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    background-color: #333333;   /* Farbe des Plus-Zeichens im Standardzustand */
+    
+    /* Lädt die SVG-Datei als Maske */
+    -webkit-mask: url('images/add.svg') no-repeat center / contain;
+    mask: url('images/add.svg') no-repeat center / contain;
+    transition: background-color 0.2s ease;
+}
+
+/* Hover-Effekt: Gesamte Schaltfläche wird blau, das Plus-Zeichen wird weiß */
+.add-btn:hover {
+    background-color: #0f62fe;    /* Dein exaktes Design-Blau */
+}
+
+.add-btn:hover::after {
+    background-color: #ffffff;    /* Das Plus-Zeichen wird perfekt weiß */
+}
+
+/* Klick-Effekt (Aktiv) */
+.add-btn:active {
+    transform: scale(0.95);         /* Minimales Feedback beim Klicken */
+}
+
+/* =========================================================================
+   3. TABELLEN-STYLING (Book Table)
+   ========================================================================= */
+
+.book-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    text-align: left;
+}
+    
+.book-table button:disabled {
+    opacity: 0.4;
+    pointer-events: none; 
+    cursor: not-allowed;
+    filter: blur(0.5px);   
+}
+
+/* Gemeinsame Stile für alle Tabellenzellen (th und td) */
+.book-table th,
+.book-table td {
+    padding: 18px 0; 
+    border-bottom: 1px solid #f0f0f0; 
+    vertical-align: middle;  
+    color: #000000;
+    text-align: left; 
+}
+
+/* ICONS-CONTAINER: Schiebt die Box bündig nach rechts */
+.actions-cell {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; 
+    gap: 24px;                 
+    padding-right: 24px;       
+}
+
+/* Fixe Spaltenbreiten, damit die Tabelle beim Bearbeiten nicht springt */
+.book-table th:nth-child(1), .book-table td:nth-child(1) { width: 8%; }  /* Spalte: Nr. */
+.book-table th:nth-child(2), .book-table td:nth-child(2) { width: 42%; } /* Spalte: Titel */
+.book-table th:nth-child(3), .book-table td:nth-child(3) { width: 35%; } /* Spalte: Autor */
+.book-table th:nth-child(4), .book-table td:nth-child(4) { width: 15%; } /* Spalte: Aktionen */
+
+/* AKTIONEN-HEADER: Schiebt das Wort nach rechts */
+.book-table th:last-child {
+    text-align: right !important; 
+    padding-right: 24px !important;
+    width: 120px;
+}
+
+/* Eingabefelder beim Bearbeiten (Inline-Edit) */
+.edit-input {
+    background-color: #dfd9d9 !important; /* Gleiche Hintergrundfarbe wie beim Suchfeld oben */
+    color: #000000 !important;
+    border: 1px solid transparent;  /* Verhindert ein Verspringen des Layouts bei Fokus */
+    border-radius: 6px;             /* Etwas kleinerer Radius für kompakte Felder */
+    display: inline-block;          /* Feld verhält sich eher wie Text */
+    width: 90%;                     /* Bestimmt die Breite des Feldes innerhalb der Zelle */
+    box-sizing: border-box;       
+    padding: 2px 6px;               /* Enge Innenabstände, damit keine visuelle Wölbung entsteht */
+    margin: 0;
+    margin-left: -6px;              /* Schiebt das graue Feld leicht nach links für die Bündigkeit */
+    font-size: inherit;           
+    font-family: inherit;
+    line-height: inherit;         
+    outline: none;
+}
+
+/* Ändert den Rahmen, wenn das Eingabefeld fokussiert (aktiviert) ist */
+.edit-input:focus {
+    outline: none; 
+    border: 1px solid #333333 !important; /* Schwarzer Rahmen bleibt */
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.1); 
+}
+
+/* =========================================================================
+   4. MODALFENSTER (Allgemeine Struktur & Hinzufügen)
+   ========================================================================= */
+
+/* Modal-Hintergrund (Verdunkelt den Bildschirm komplett) */
+.modal {
+    display: none;               /* Standardmäßig unsichtbar */
+    position: fixed;             /* Bleibt beim Scrollen an Ort und Stelle */
+    z-index: 2000;               /* Liegt über absolut allen Elementen */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Dezente Abdunklung */
+    align-items: center;          /* Zentriert den Inhalt vertikal */
+    justify-content: center;      /* Zentriert den Inhalt horizontal */
+}
+
+/* Die weiße Inhaltsbox (Das eigentliche Fenster) */
+.modal-content {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;          /* Gleiche Eckenabrundung wie beim Suchfeld */
+    width: 400px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Schließen-Button (Das X oben rechts) */
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #888888;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: #333333;
+}
+
+/* Überschrift im Modal */
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #000000;
+}
+
+/* Abstände für die Formulargruppen */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #000000;
+}
+
+/* Eingabefelder im Modal */
+.form-group input {
+    width: 100%;
+    background-color: #dfd9d9;     /* Hellgrau aus dem Suchfeld */
+    border: 1px solid transparent;
+    border-radius: 12px;             /* Gleiche Eckenabrundung */
+    padding: 14px 16px;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+    color: #333333;
+}
+
+.form-group input:focus {
+    border: 1px solid #333333;
+}
+
+/* Speicher-Button im Modal */
+.save-book-btn {
+    background-color: #0f62fe;    /* Kräftiges Blau */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 0;
+    width: 100%;                    /* Nutzt die volle Breite des Fensters */
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* =========================================================================
+   5. CONFIRM-DELETE-MODAL (Für das Löschen von Büchern)
+   ========================================================================= */
+
+/* Zentriert den gesamten Inhalt innerhalb des Löschen-Modals */
+.delete-modal-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Titel des Modals exakt in der Mitte */
+.delete-modal-content h2 {
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 700;
+    color: #161616;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+/* Beschreibungstext zentriert und mit angenehmem Zeilenabstand */
+.delete-modal-content p {
+    font-family: inherit;
+    color: #666666;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 28px;
+    text-align: center;
+    max-width: 90%;
+}
+
+/* Container für Buttons: Kehrt die Reihenfolge um (Ja links, Nein rechts) */
+.modal-buttons {
+    display: flex;
+    flex-direction: row-reverse; /* Spiegelt die Buttons: Ja wird links angezeigt, Nein rechts */
+    gap: 12px;
+    width: 100%;
+}
+
+/* Basis-Styles für die Buttons "Ja" und "Nein" (Vermeidet Code-Duplikate) */
+.btn-secondary, .btn-danger {
+    font-family: inherit;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 12px 0 !important;
+    flex: 1;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* "Nein"-Button (Standardmäßig grau) */
+.btn-secondary {
+    background-color: #e5e5e5 !important;
+    color: #333333 !important;
+}
+
+/* Hover-Effekt für den "Nein"-Button */
+.btn-secondary:hover { 
+    background-color: #0f62fe !important; /* Macht auch "Nein" beim Hovern blau */ 
+    color: white !important;              /* Macht den Text weiß für perfekte Lesbarkeit */
+}
+
+/* "Ja"-Button (Standardmäßig grau, genau wie der Plus-Button vor dem Hover) */
+.btn-danger {
+    background-color: #dfd9d9 !important;
+    color: #333333 !important;
+}
+
+/* Hover-Effekt für "Ja" (Wechselt dynamisch auf das Marken-Blau) */
+.btn-danger:hover { 
+    background-color: #0f62fe !important; /* Standard-Blau */
+    color: white !important;              /* Text wird weiß für perfekten Kontrast */
+}
+ 
+/* Leichtes haptisches Feedback beim Klicken (Button drückt sich minimal ein) */
+.btn-secondary:active, .btn-danger:active, .save-book-btn:active, .search-btn:active {
+    transform: scale(0.98);
+}

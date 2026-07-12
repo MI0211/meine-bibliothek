@@ -1,0 +1,1 @@
+DATENBANK = 'bibliothek.db'

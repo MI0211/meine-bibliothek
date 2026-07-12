@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Suchen nach Titel oder Autor" onkeyup="searchTable()">
+        <button type="button" class="search-btn">Search</button>
+        <button class="add-btn" title="Buch hinzufügen"></button>
+    </div>
+
+    {% if buecher %} 
+    <table class="book-table">
+        <thead>
+            <tr>
+                <th>Nr.</th>
+                <th>Titel</th>
+                <th>Autor</th>
+                <th>Aktionen</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for buch in buecher %}
+            <tr id="row-{{ buch['id'] }}">
+                <td class="nr-cell">{{ loop.index }}</td>
+                <td class="titel-cell">{{ buch['titel'] }}</td>
+                <td class="autor-cell">{{ buch['autor'] }}</td>
+                <td>
+                    <div class="actions-cell">
+                        <button type="button" class="edit-btn icon-btn" data-id="{{ buch['id'] }}">
+                            <img src="{{ url_for('static', filename='images/edit.svg') }}" alt="Bearbeiten" width="20" height="20"> 
+                        </button>
+                        
+                        <button type="button" class="delete-trigger icon-btn" onclick="openDeleteModal('{{ buch.id }}', '{{ buch.titel }}')">
+                            <img src="{{ url_for('static', filename='images/delete.svg') }}" alt="Löschen" width="20" height="20">
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>   
+    </table>
+      
+    {% else %}
+        <p style="text-align: center; color: #777;">Deine Bibliothek ist der Zeit leer.</p>
+    {% endif %}
+
+{% endblock %}
