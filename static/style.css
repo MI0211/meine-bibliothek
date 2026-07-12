@@ -40,12 +40,14 @@ h1, h2 {
 /* Suchbereich (Search Container) */
 .search-container {
     display: flex;
+    flex-wrap: wrap;     /* Elemente springen in neue Zeile, wenn zu wenig Platz */
     gap: 12px;
     margin-bottom: 40px; /* Großzügiger Abstand zur Tabelle */
     margin-left: -4px;   /* Verschiebt den gesamten Block leicht nach links, um ihn an Nr. auszurichten */
 }
 
 #searchInput {
+    flex: 1 1 200px;             /* Nimmt Platz ein, schrumpft aber nicht unter 200px */
     background-color: #dfd9d9; /* Hellgrauer Hintergrund */
     border: 1px solid transparent;
     border-radius: 12px;
@@ -400,29 +402,23 @@ h1, h2 {
    6. --- Responsives Design für Mobilgeräte ---
    ========================================================================= */
 
-@media (max-width: 600px) {
-
-
-    body {
-        padding: 15px !important; /* Уменьшаем отступы по бокам на телефоне */
-        margin: 10px auto !important;
+@media (max-width: 450px) {
+    /* Tabellenkopf auf dem Handy komplett ausblenden */
+    thead { 
+        display: none !important; 
     }
 
-
-    /* 1. Tabellenkopf ausblenden */
-    thead { display: none !important; }
-
-    /* 2. Karten-Stil */
+    /* Tabellenzeilen als Karten darstellen, damit sie untereinander stehen */
     tr {
         display: block !important;
-        margin-bottom: 15px;
+        margin-bottom: 20px;
         padding: 15px;
         border: 1px solid #ddd;
         border-radius: 12px;
         background: #fff;
     }
 
-    /* 3. Zellen: Inhalt untereinander anordnen */
+    /* Zellen als Flex-Container für eine saubere Ausrichtung */
     td {
         display: flex !important;
         flex-direction: column !important; /* Label und Text untereinander */
@@ -431,34 +427,41 @@ h1, h2 {
         border-bottom: 1px solid #f0f0f0;
     }
 
-
-    /* 4. Label (z.B. "Titel") */
+    /* Das Label (z.B. "Titel") vor dem Wert anzeigen */
     td::before {
         content: attr(data-label);
         font-weight: 600;
         color: #555;
         margin-bottom: 4px; /* Abstand zwischen Label und Text */
-        font-size: 13px;    /* Etwas kleiner für bessere Hierarchie */
+        font-size: 13px;
     }
 
-    
-    /* 5. Inhalt: Jetzt ohne "space-between", einfach links */
+    /* Inhalt links ausrichten und Umbruch bei langen Texten erlauben */
     td:not(.actions-cell) {
         text-align: left !important;
         width: 100%;
         word-break: break-word;
     }
 
-    
-    /* 6. Aktionen-Buttons zentrieren */
+    /* Aktions-Buttons in einer Reihe zentrieren */
     td[data-label="Aktionen"] {
-        display: flex !important;
+        flex-direction: row !important;
         justify-content: center;
-        padding-top: 15px;
+        margin-top: 10px;
         border-bottom: none;
     }
 
+    /* Das Label "Aktionen" ausblenden */
     td[data-label="Aktionen"]::before {
         display: none;
+    }
+
+    .search-container {
+        flex-direction: column; /* Stapelt Suchfeld und Buttons untereinander */
+    }
+    
+    #searchInput {
+        width: 100%; /* Suchfeld nutzt volle Breite */
+        flex: none;  /* Deaktiviert Flex-Verhalten für die volle Breite */
     }
 }
