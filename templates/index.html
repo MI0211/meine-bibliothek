@@ -21,10 +21,10 @@
         <tbody>
             {% for buch in buecher %}
             <tr id="row-{{ buch['id'] }}">
-                <td class="nr-cell">{{ loop.index }}</td>
-                <td class="titel-cell">{{ buch['titel'] }}</td>
-                <td class="autor-cell">{{ buch['autor'] }}</td>
-                <td>
+                <td class="nr-cell" data-label="Nr.">{{ loop.index }}</td>
+                <td class="titel-cell" data-label="Titel">{{ buch['titel'] }}</td>
+                <td class="autor-cell" data-label="Autor">{{ buch['autor'] }}</td>
+                <td data-label="Aktionen">
                     <div class="actions-cell">
                         <button type="button" class="edit-btn icon-btn" data-id="{{ buch['id'] }}">
                             <img src="{{ url_for('static', filename='images/edit.svg') }}" alt="Bearbeiten" width="20" height="20"> 

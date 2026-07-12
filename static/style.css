@@ -394,3 +394,71 @@ h1, h2 {
 .btn-secondary:active, .btn-danger:active, .save-book-btn:active, .search-btn:active {
     transform: scale(0.98);
 }
+
+
+/* =========================================================================
+   6. --- Responsives Design für Mobilgeräte ---
+   ========================================================================= */
+
+@media (max-width: 600px) {
+
+
+    body {
+        padding: 15px !important; /* Уменьшаем отступы по бокам на телефоне */
+        margin: 10px auto !important;
+    }
+
+
+    /* 1. Tabellenkopf ausblenden */
+    thead { display: none !important; }
+
+    /* 2. Karten-Stil */
+    tr {
+        display: block !important;
+        margin-bottom: 15px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    /* 3. Zellen: Inhalt untereinander anordnen */
+    td {
+        display: flex !important;
+        flex-direction: column !important; /* Label und Text untereinander */
+        align-items: flex-start !important; /* Alles stur links ausrichten */
+        padding: 8px 0 !important;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+
+    /* 4. Label (z.B. "Titel") */
+    td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 4px; /* Abstand zwischen Label und Text */
+        font-size: 13px;    /* Etwas kleiner für bessere Hierarchie */
+    }
+
+    
+    /* 5. Inhalt: Jetzt ohne "space-between", einfach links */
+    td:not(.actions-cell) {
+        text-align: left !important;
+        width: 100%;
+        word-break: break-word;
+    }
+
+    
+    /* 6. Aktionen-Buttons zentrieren */
+    td[data-label="Aktionen"] {
+        display: flex !important;
+        justify-content: center;
+        padding-top: 15px;
+        border-bottom: none;
+    }
+
+    td[data-label="Aktionen"]::before {
+        display: none;
+    }
+}
