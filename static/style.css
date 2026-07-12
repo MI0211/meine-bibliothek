@@ -457,11 +457,23 @@ h1, h2 {
     }
 
     .search-container {
-        flex-direction: column; /* Stapelt Suchfeld und Buttons untereinander */
+        justify-content: center !important; 
+        padding: 10px !important;
+        margin: 0 auto 20px auto !important;
     }
-    
-    #searchInput {
-        width: 100%; /* Suchfeld nutzt volle Breite */
-        flex: none;  /* Deaktiviert Flex-Verhalten für die volle Breite */
+
+    /* Damit Input-Felder und Buttons sich auf dem Handy nicht streiten */
+    #searchInput, .search-btn, .add-btn {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Icon-Zeile in der Karte wieder geradebiegen */
+    td[data-label="Aktionen"] {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: flex-start !important;
+        gap: 20px !important;
+        width: 100% !important;
     }
 }
