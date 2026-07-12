@@ -111,7 +111,7 @@ function attachEditListeners() {
             // Button auf save.svg ändern
             row.querySelector('.actions-cell').innerHTML = 
                 `<button type="button" class="icon-btn" onclick="saveRow('${id}')">
-                    <img src="/static/images/save.svg" alt="Speichern" width="20" height="20">
+                    <img src="static/images/save.svg" alt="Speichern" width="20" height="20">
                  </button>`;
         };
     });
@@ -142,10 +142,10 @@ async function saveRow(id) {
         // Nach dem Speichern die Pfade auf .svg zurücksetzen (Inkl. korrektem openDeleteModal-Aufruf)
         row.querySelector('.actions-cell').innerHTML = 
             `<button type="button" class="edit-btn icon-btn" data-id="${id}">
-                <img src="/static/images/edit.svg" alt="Bearbeiten" width="20" height="20">
+                <img src="static/images/edit.svg" alt="Bearbeiten" width="20" height="20">
             </button>
             <button type="button" class="delete-trigger icon-btn" onclick="openDeleteModal('${id}', '${safeTitel}')">
-                <img src="/static/images/delete.svg" alt="Löschen" width="20" height="20">      
+                <img src="static/images/delete.svg" alt="Löschen" width="20" height="20">      
             </button>`;
 
         // Alle Buttons wieder aktivieren
