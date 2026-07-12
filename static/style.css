@@ -497,4 +497,9 @@ h1, h2 {
         gap: 20px !important;
         width: 100% !important;
     }
+
+    /* Klasse zum Ausblenden von Tabellenzeilen bei der Suche */
+    .hidden-row {
+        display: none !important;
+    }
 }

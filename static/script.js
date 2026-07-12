@@ -164,13 +164,19 @@ function searchTable() {
     const rows = document.querySelectorAll('.book-table tbody tr');
 
     rows.forEach(row => {
-        const titel = row.querySelector('.titel-cell').innerText.toLowerCase();
-        const autor = row.querySelector('.autor-cell').innerText.toLowerCase();
+        const titelCell = row.querySelector('.titel-cell');
+        const autorCell = row.querySelector('.autor-cell');
         
-        if (titel.includes(filter) || autor.includes(filter)) {
-            row.style.display = ""; // Zeigen
-        } else {
-            row.style.display = "none"; // Ausblenden
+        // Sicherstellen, dass die Zellen existieren (verhindert JS-Fehler)
+        if (titelCell && autorCell) {
+            const titel = titelCell.innerText.toLowerCase();
+            const autor = autorCell.innerText.toLowerCase();
+            
+            if (titel.includes(filter) || autor.includes(filter)) {
+                row.classList.remove('hidden-row'); // Zeile anzeigen
+            } else {
+                row.classList.add('hidden-row');    // Zeile ausblenden
+            }
         }
     });
 }
